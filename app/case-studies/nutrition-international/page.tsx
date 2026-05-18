@@ -1,21 +1,25 @@
 /**
- * Nutrition International: Case Study Page
+ * Nutrition International — Case Study Page
  *
  * ─── HOW TO REUSE THIS AS A TEMPLATE ────────────────────────────────────────
  * 1. Duplicate this file into a new folder:
  *      app/case-studies/your-project-name/page.tsx
  *
- * 2. Update SECTIONS: one entry per section. The id must match the id
+ * 2. Update SECTIONS — one entry per section. The id must match the id
  *    prop on its <CaseStudySection>. The label appears in the sidebar.
  *
  * 3. Update the <header> block: title, subtitle, and metadata.
  *
  * 4. Replace the <CaseStudySection> blocks with your own content.
- *    Available building blocks (import from components/CaseStudy/):
- *      <CaseStudySection>: section wrapper (id + optional h2 title)
- *      <SectionText>: body prose with correct spacing/typography
- *      <ImageGrid>: 1 or 2 images, responsive
- *      <UserTypeCards>: the tilted SVG card grid
+ *    Available building blocks (import from components/case-study/):
+ *      <CaseStudySection>  — section wrapper (id + optional h2 title)
+ *      <SectionText>       — body prose with correct spacing/typography
+ *      <ImageGrid>         — 1 or 2 images, scales at natural aspect ratio
+ *      <VideoEmbed>        — autoplaying video, muted, no controls
+ *      <UserTypeCards>     — the tilted SVG card grid
+ *
+ *    Spacing between any of the above inside a <CaseStudySection> is
+ *    handled automatically — no wrapper divs or mt-X classes needed.
  *
  * 5. Nothing in the layout, sidebar, or hook files needs to change.
  * ─────────────────────────────────────────────────────────────────────────────
@@ -25,6 +29,7 @@ import CaseStudyLayout, { SectionLink } from '@/components/CaseStudy/CaseStudyLa
 import CaseStudySection from '@/components/CaseStudy/CaseStudySection'
 import SectionText from '@/components/CaseStudy/SectionText'
 import ImageGrid from '@/components/CaseStudy/ImageGrid'
+import VideoEmbed from '@/components/CaseStudy/VideoEmbed'
 import UserTypeCards, { UserTypeCardData } from '@/components/CaseStudy/UserTypeCards'
 
 // ─── SECTION DEFINITIONS ─────────────────────────────────────────────────────
@@ -262,29 +267,23 @@ export default function NutritionInternationalCaseStudy() {
             Replace the src paths below with your actual image assets.
             Suggested location: /public/case-studies/nutrition-international/
           */}
-          <div className="mt-4">
-            <ImageGrid
-              images={[
-                {
-                  src: '/case-studies/nutrition-international/iteration-approach-1.png',
-                  alt: 'First approach: full-page edit view for a transaction',
-                  caption:
-                    'First approach (rejected): Full page edit view. Clicking a transaction opened a new page; users lost their place and could not see other transactions.',
-                },
-                {
-                  src: '/case-studies/nutrition-international/iteration-approach-2.png',
-                  alt: 'Second approach: modal overlay on the transaction table',
-                  caption:
-                    'Second approach (rejected): Modal view. Users stayed on the table but the modal still blocked the rest of the transactions.',
-                },
-              ]}
-            />
-          </div>
+          
+          <VideoEmbed
+            src="/case-studies/nutrition-international/NI - New Page.mp4"
+            caption="First approach(Rejected): full page edit view. Clicking on a transaction opened a new page for the user to make edits or view details. Users lost their place in the statement and couldn&apos;t see other transactions at the same time"
+          />
+           <VideoEmbed
+            src="/case-studies/nutrition-international/NI - Modal.mp4"
+            caption="Second approach(Rejected): modal overlay. A dialog showed over the table. Users didn&apos;t leave the current table but still couldn&apos;t see the other transactions"
+          />
+           <VideoEmbed
+            src="/case-studies/nutrition-international/NI - Scrollable Table.mp4"
+            caption="Approved approach: scrollable inline table."
+          />
 
           <SectionText className="mt-6">
-            <p className="font-semibold text-[#212121]">Final solution: A scrollable inline table</p>
             <p>
-              Each transaction row now expands inline on click, revealing editable fields
+              The final solution was a scrollable inline table. Each transaction row now expands inline on click, revealing editable fields
               within the row itself. The rest of the table remains visible and scrollable
               while editing, and all edits are preserved even if the row is closed.
             </p>
@@ -326,8 +325,16 @@ export default function NutritionInternationalCaseStudy() {
             <ImageGrid
               images={[
                 {
-                  src: '/case-studies/nutrition-international/finance-initiator.png',
-                  alt: 'Finance Initiator dashboard with statement list and status indicators',
+                  src: '/case-studies/nutrition-international/Finance Initiator.png',
+                  alt: 'Finance Initiator create statement view',
+                },
+              ]}
+            />
+            <ImageGrid
+              images={[
+                {
+                  src: '/case-studies/nutrition-international/Finance Initiator 2.png',
+                  alt: 'Finance Initiator view for an approved statement',
                 },
               ]}
             />
@@ -347,7 +354,7 @@ export default function NutritionInternationalCaseStudy() {
             <ImageGrid
               images={[
                 {
-                  src: '/case-studies/nutrition-international/staff-initiator.png',
+                  src: '/case-studies/nutrition-international/Staff Initiator.png',
                   alt: 'Staff Initiator transaction table with inline row expansion',
                 },
               ]}
@@ -370,8 +377,16 @@ export default function NutritionInternationalCaseStudy() {
             <ImageGrid
               images={[
                 {
-                  src: '/case-studies/nutrition-international/approver-view.png',
+                  src: '/case-studies/nutrition-international/Approver.png',
                   alt: 'Approver read-only table view with approval and query controls',
+                },
+              ]}
+            />
+            <ImageGrid
+              images={[
+                {
+                  src: '/case-studies/nutrition-international/Approver-query.png',
+                  alt: 'Approver view with query modal',
                 },
               ]}
             />
@@ -387,6 +402,14 @@ export default function NutritionInternationalCaseStudy() {
                 user roles.
               </p>
             </SectionText>
+            <ImageGrid
+              images={[
+                {
+                  src: '/case-studies/nutrition-international/Administrator.png',
+                  alt: 'Administrator view of a closed statement',
+                },
+              ]}
+            />
           </div>
         </CaseStudySection>
 

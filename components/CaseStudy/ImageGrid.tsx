@@ -7,6 +7,19 @@ export interface CaseStudyImage {
   alt: string
   /** Renders below the image, constrained to the image's own width */
   caption?: string
+  /**
+   * Natural pixel width of the source image file.
+   * Next.js uses this (with height) to calculate the aspect ratio so the
+   * rendered height scales proportionally as the container width changes.
+   * Find this in Figma (W field on the image layer) or your file's properties.
+   * Defaults to 1600 if omitted — giving a 16:9 ratio with the default height.
+   */
+  width?: number
+  /**
+   * Natural pixel height of the source image file.
+   * Defaults to 900 if omitted (16:9 with the default width above).
+   */
+  height?: number
 }
 
 interface ImageGridProps {
@@ -22,9 +35,14 @@ interface ImageGridProps {
 // ─── SHARED IMAGE CARD ────────────────────────────────────────────────────────
 
 /**
- * A single image card: fixed 240px tall image + optional caption.
- * Width is determined by the parent (full-width or flex-1).
- * Caption inherits the image's width since they share the same flex item.
+ * A single image card: image at its natural aspect ratio + optional caption.
+ *
+ * Width fills the parent container. Height is derived automatically from the
+ * image's intrinsic width/height ratio — no fixed pixel height is set.
+ * The image scales correctly at every viewport width.
+ *
+ * Provide width + height matching your actual source file dimensions for the
+ * most accurate aspect ratio. The 1600 × 900 defaults work fine for 16:9 assets.
  */
 function ImageCard({
   image,
@@ -35,19 +53,28 @@ function ImageCard({
 }) {
   return (
     <figure className="flex flex-col gap-2">
-      {/* Fixed-height image container. next/image fill fills this container. */}
-      <div className="relative w-full h-[240px] overflow-hidden rounded-lg bg-[#F0F0F0]">
+      {/*
+        Media container — background, padding, and corner rounding live here.
+        ↓ Edit bg-[#F9F9F9] to change the container background colour.
+        ↓ Edit rounded-[8px] to change corner rounding.
+        ↓ Edit p-2 (= 8px) to change the margin around the image.
+      */}
+      <div className="bg-[#F9F9F9] rounded-[8px] p-2">
         <Image
           src={image.src}
           alt={image.alt}
-          fill
-          className="object-cover"
+          width={image.width ?? 1600}
+          height={image.height ?? 900}
+          // w-full fills the container's content box (total width − 16px of padding).
+          // h-auto scales height proportionally — container height = image height + 16px.
+          // rounded gives the image soft inner corners against the container background.
+          className="w-full h-auto rounded block"
           sizes={sizes}
         />
       </div>
 
       {image.caption && (
-        <figcaption className="font-inter-14 text-[#999999] leading-[1.5]">
+        <figcaption className="font-inter-16 text-[#555555] leading-[1.5]">
           {image.caption}
         </figcaption>
       )}
@@ -60,7 +87,7 @@ function ImageCard({
 /**
  * Responsive image grid for case study sections.
  *
- * Single image  → fills the full 712px content column.
+ * Single image  → fills the full 712px content column at its natural ratio.
  * Two images    → side by side on md+ (each ~348px = (712 - 16) / 2),
  *                 stacked full-width on mobile.
  *
@@ -83,7 +110,6 @@ export default function ImageGrid({ images }: ImageGridProps) {
         <div key={index} className="flex-1 min-w-0">
           <ImageCard
             image={image}
-            // Each card is ~50% of the content column minus the gap
             sizes="(max-width: 768px) 100vw, 348px"
           />
         </div>

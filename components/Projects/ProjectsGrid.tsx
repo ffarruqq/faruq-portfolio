@@ -6,7 +6,7 @@ import ProjectCard from '@/components/Projects/ProjectCard';
 const projects = [
   {
     id: 1,
-    title: 'This is a project',
+    title: 'Redesigning Card Reconciliation for Nutrition International',
     linkText: 'READ CASE STUDY',
     linkHref: '/case-studies/nutrition-international',
     size: 'large'  as const,
