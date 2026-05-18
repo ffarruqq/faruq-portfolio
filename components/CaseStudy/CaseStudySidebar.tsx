@@ -1,6 +1,6 @@
 'use client'
 
-import type { MouseEvent } from 'react'
+import type { MouseEvent as ReactMouseEvent } from 'react' //import MouseEvent type using an alias to avoid conflict with native MouseEvent
 import { useEffect, useRef, useState } from 'react'
 import { ChevronSelectorVertical } from '@untitledui-pro/icons/line'
 import type { SectionLink } from './CaseStudyLayout'
@@ -14,7 +14,7 @@ interface SidebarProps {
 }
 
 function scrollToSection(
-  event: MouseEvent<HTMLAnchorElement>,
+  event: ReactMouseEvent<HTMLAnchorElement>,  //use aliased ReactMouseEvent type here
   sectionId: string,
   afterScroll?: () => void
 ) {
@@ -104,7 +104,7 @@ function MobileSidebar({ sections, activeId }: Omit<SidebarProps, 'isMobile'>) {
   // ── Close on outside click ───────────────────────────────────────────────
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (pillRef.current && !pillRef.current.contains(e.target as Node)) {
+      if (pillRef.current && !pillRef.current.contains(e.target as Node)) { // This now correctly defaults to the native DOM MouseEvent
         setIsOpen(false)
       }
     }
