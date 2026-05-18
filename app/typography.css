@@ -1,0 +1,39 @@
+/* Global typography variables and utility classes
+   - Inter Tight: sizes 14,16,20,28,44px with 150% line-height
+   - Geist Mono: sizes 14,16px with 120% line-height and -1% letter-spacing
+
+   Edit the variables below to fine-tune font sizes, line-height, and letter-spacing
+   across the whole project without changing component code.
+*/
+
+:root {
+  /* Inter Tight sizes (px) */
+  --ft-inter-14: 14px;
+  --ft-inter-16: 16px;
+  --ft-inter-20: 20px;
+  --ft-inter-28: 28px;
+  --ft-inter-44: 44px;
+  --lh-inter: 1.7; /* 170% */
+  --ls-inter: 0; /* letter-spacing (e.g. 0, 0.01em, -0.01em) */
+
+  /* Geist Mono sizes */
+  --ft-geist-14: 14px;
+  --ft-geist-16: 16px;
+  --ft-geist-20: 20px;
+  --lh-geist: 1.2; /* 120% */
+  --ls-geist: -0.01em; /* -1% */
+}
+
+/* Inter Tight utilities */
+.font-inter-14 { font-family: var(--font-inter-tight); font-size: var(--ft-inter-14); line-height: var(--lh-inter); letter-spacing: var(--ls-inter); }
+.font-inter-16 { font-family: var(--font-inter-tight); font-size: var(--ft-inter-16); line-height: 1.7; letter-spacing: var(--ls-inter); }
+.font-inter-20 { font-family: var(--font-inter-tight); font-size: var(--ft-inter-20); line-height: var(--lh-inter); letter-spacing: var(--ls-inter); }
+.font-inter-28 { font-family: var(--font-inter-tight); font-size: var(--ft-inter-28); line-height: var(--lh-inter); letter-spacing: var(--ls-inter); }
+.font-inter-44 { font-family: var(--font-inter-tight); font-size: var(--ft-inter-44); line-height: 1.2; letter-spacing: var(--ls-inter); }
+
+/* Geist Mono utilities */
+.font-geist-14 { font-family: var(--font-geist-mono); font-size: var(--ft-geist-14); line-height: var(--lh-geist); letter-spacing: var(--ls-geist); }
+.font-geist-16 { font-family: var(--font-geist-mono); font-size: var(--ft-geist-16); line-height: var(--lh-geist); letter-spacing: var(--ls-geist); }
+.font-geist-20 { font-family: var(--font-geist-mono); font-size: var(--ft-geist-20); line-height: var(--lh-geist); letter-spacing: var(--ls-geist); }
+
+/* Helper: use these classes in components, e.g. className="font-inter-16" */
