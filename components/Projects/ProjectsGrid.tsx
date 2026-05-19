@@ -10,6 +10,9 @@ const projects = [
     linkText: 'READ CASE STUDY',
     linkHref: '/case-studies/nutrition-international',
     size: 'large'  as const,
+    imageSrc: '/images/NI cover.png',   // ← put your image in /public/images/
+    imageAlt: 'Image for a section of the card reconciliation application',
+    visible: true,
   },
   {
     id: 2,
@@ -17,6 +20,9 @@ const projects = [
     linkText: 'READ CASE STUDY',
     linkHref: '/case-studies/racing-date',
     size: 'small' as const,
+    imageSrc: '/images/Racing cover.png',   // ← put your image in /public/images/
+    imageAlt: 'Image of a section from the racing date application',
+    visible: true,
   },
   {
     id: 3,
@@ -24,43 +30,56 @@ const projects = [
     linkText: 'READ CASE STUDY',
     linkHref: '#',
     size: 'small' as const,
+    imageSrc: '/images/project-one.jpg',   // ← put your image in /public/images/
+    imageAlt: 'Description of project',
+    visible: false,
   },
 ];
  
 // ─── Component ────────────────────────────────────────────────────────────────
  
 export default function ProjectsGrid() {
-  const [largeProject, ...smallProjects] = projects;
+  // Filter out hidden cards before splitting into layout slots
+  const visibleProjects = projects.filter((p) => p.visible);
+  const [largeProject, ...smallProjects] = visibleProjects;
+
+ 
+  // Guard: don't render the section at all if there are no visible projects
+  if (!largeProject) return null;
  
   return (
-    <section id="projects" className="w-full scroll-mt-[73px] pt-10 pb-25">
+    <section className="w-full py-16">
  
       {/*
         Outer wrapper — margin-based responsive horizontal spacing.
         120px margins on 1440px desktop → 1200px live content area.
-        Shrinks proportionally at intermediate sizes before collapsing to mobile.
+        max-w-[1440px] caps the wrapper at the design reference width so the
+        content stays at 1200px on screens wider than 1440px.
       */}
       <div className="w-full mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[120px]">
  
         {/*
           Bento grid
           ─────────────────────────────────────────────────────────
-          Desktop (lg+):  CSS grid, fr-unit columns (3fr 2fr mirrors the 712:468
-                          ratio). fr units scale with the wrapper at every desktop
-                          size — no fixed-px breakage at intermediate widths.
+          Desktop (lg+):  CSS grid, 3fr 2fr columns (mirrors the 712:468 ratio).
+                          items-start prevents the right column from stretching
+                          to match the large card's height when only one small
+                          card is visible.
           Mobile (< lg):  Collapses to flex-col, full-width single column.
         */}
-        <div className="flex flex-col lg:grid lg:grid-cols-[3fr_2fr] gap-5">
+        <div className="flex flex-col lg:grid lg:grid-cols-[3fr_2fr] lg:items-start gap-5">
  
-          {/* Card 1 — Large, left column */}
+          {/* Card 1 — Large, always in the left column */}
           <ProjectCard {...largeProject} />
  
-          {/* Right column — vertical stack of Cards 2 & 3, gap-5 (20px) between them */}
-          <div className="flex flex-col gap-5">
-            {smallProjects.map((project) => (
-              <ProjectCard key={project.id} {...project} />
-            ))}
-          </div>
+          {/* Right column — only renders if there are visible small cards */}
+          {smallProjects.length > 0 && (
+            <div className="flex flex-col gap-5">
+              {smallProjects.map((project) => (
+                <ProjectCard key={project.id} {...project} />
+              ))}
+            </div>
+          )}
  
         </div>
       </div>
