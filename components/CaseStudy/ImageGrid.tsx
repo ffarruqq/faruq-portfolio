@@ -74,7 +74,7 @@ function ImageCard({
       </div>
 
       {image.caption && (
-        <figcaption className="font-inter-16 text-[#555555] leading-[1.5]">
+        <figcaption className="font-inter-14 text-[#555555] leading-[1.5]">
           {image.caption}
         </figcaption>
       )}

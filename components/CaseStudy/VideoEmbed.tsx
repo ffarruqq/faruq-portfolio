@@ -76,7 +76,7 @@ export default function VideoEmbed({ src, caption }: VideoEmbedProps) {
       </div>
 
       {caption && (
-        <figcaption className="font-inter-16 text-[#555555] leading-[1.5]">
+        <figcaption className="font-inter-14 text-[#555555] leading-[1.5]">
           {caption}
         </figcaption>
       )}

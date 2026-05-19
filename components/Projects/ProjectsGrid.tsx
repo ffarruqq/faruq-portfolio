@@ -13,9 +13,9 @@ const projects = [
   },
   {
     id: 2,
-    title: 'This is a project',
+    title: 'Interface Design for a Mobile Dating Platform',
     linkText: 'READ CASE STUDY',
-    linkHref: '#',
+    linkHref: '/case-studies/racing-date',
     size: 'small' as const,
   },
   {
