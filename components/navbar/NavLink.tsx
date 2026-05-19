@@ -3,6 +3,11 @@
 import type { MouseEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import {
+  isProjectsPath,
+  PROJECTS_PATH,
+  scrollToProjects,
+} from '@/components/Projects/projectsNavigation';
 
 interface NavLinkProps {
   href: string;
@@ -20,18 +25,16 @@ interface NavLinkProps {
  */
 export default function NavLink({ href, label }: NavLinkProps) {
   const pathname = usePathname();
-  const isHashLink = href.startsWith('/#');
-  const isActive = isHashLink ? pathname === '/' : pathname === href;
+  const isProjectsLink = href === PROJECTS_PATH;
+  const isActive = isProjectsLink ? isProjectsPath(pathname) : pathname === href;
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!isHashLink || pathname !== '/') return;
+    if (!isProjectsLink || !isProjectsPath(pathname)) return;
 
-    const target = document.querySelector(href.slice(1));
-    if (!target) return;
+    const didScroll = scrollToProjects(true);
+    if (!didScroll) return;
 
     event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.history.pushState(null, '', href);
   };
 
   return (

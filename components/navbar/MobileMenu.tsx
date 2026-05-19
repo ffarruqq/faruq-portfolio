@@ -5,6 +5,11 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import {
+  isProjectsPath,
+  PROJECTS_PATH,
+  scrollToProjects,
+} from '@/components/Projects/projectsNavigation';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -30,15 +35,9 @@ export default function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) 
     event: MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
-    const isHashLink = href.startsWith('/#');
+    const isProjectsLink = href === PROJECTS_PATH;
 
-    if (!isHashLink || pathname !== '/') {
-      onClose();
-      return;
-    }
-
-    const target = document.querySelector(href.slice(1));
-    if (!target) {
+    if (!isProjectsLink || !isProjectsPath(pathname)) {
       onClose();
       return;
     }
@@ -46,8 +45,7 @@ export default function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) 
     event.preventDefault();
     onClose();
     window.setTimeout(() => {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.pushState(null, '', href);
+      scrollToProjects(true);
     }, 0);
   };
 

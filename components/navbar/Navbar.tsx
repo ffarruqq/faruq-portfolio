@@ -6,9 +6,10 @@ import Link from 'next/link';
 import NavLink from './NavLink';
 import HamburgerButton from './HamburgerButton';
 import MobileMenu from './MobileMenu';
+import { PROJECTS_PATH } from '@/components/Projects/projectsNavigation';
 
 const NAV_LINKS = [
-  { label: 'Work', href: '/#projects' },
+  { label: 'Work', href: PROJECTS_PATH },
   { label: 'About', href: '/about' },
 ];
 

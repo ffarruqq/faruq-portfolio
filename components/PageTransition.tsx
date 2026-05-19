@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import {
+  PAGE_TRANSITION_COMPLETE_EVENT,
+  PROJECTS_PATH,
+} from '@/components/Projects/projectsNavigation';
 
 type TransitionStage = 'idle' | 'entering' | 'covered' | 'revealing';
 
@@ -28,8 +32,12 @@ function isRouteChangingLink(anchor: HTMLAnchorElement) {
   const currentPath = window.location.pathname;
   const currentSearch = window.location.search;
   const isSamePage = url.pathname === currentPath && url.search === currentSearch;
+  const isSamePageProjectsLink =
+    url.pathname === PROJECTS_PATH &&
+    url.search === '' &&
+    (currentPath === '/' || currentPath === PROJECTS_PATH);
 
-  return !isSamePage;
+  return !isSamePage && !isSamePageProjectsLink;
 }
 
 function getRouteKey() {
@@ -63,6 +71,8 @@ export default function PageTransition() {
       setStage('idle');
       pendingPathRef.current = null;
       isNavigatingRef.current = false;
+      delete document.documentElement.dataset.pageTransition;
+      window.dispatchEvent(new CustomEvent(PAGE_TRANSITION_COMPLETE_EVENT));
     }, CURTAIN_REVEAL_MS);
 
     setTimer(() => {
@@ -90,6 +100,7 @@ export default function PageTransition() {
       const nextHref = `${url.pathname}${url.search}${url.hash}`;
 
       window.dispatchEvent(new CustomEvent('page-transition-start'));
+      document.documentElement.dataset.pageTransition = 'active';
       pendingPathRef.current = url.pathname;
       isNavigatingRef.current = true;
       setStage('entering');
@@ -134,6 +145,7 @@ export default function PageTransition() {
       currentRouteKeyRef.current = nextRouteKey;
       clearTimers();
       window.dispatchEvent(new CustomEvent('page-transition-start'));
+      document.documentElement.dataset.pageTransition = 'active';
       setStage('entering');
 
       setTimer(() => {
