@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useEffect } from "react"
+import Image from "next/image"                     // ← CHANGED: was no Image import
 import gsap from "gsap"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -14,6 +15,7 @@ interface CellData {
   mediaType: MediaType
   src?: string
   size: CellSize
+  objectPosition?: string                          // ← CHANGED: new optional prop
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -45,23 +47,61 @@ const BORDER_RADIUS = 8 // px
 // ─── Column data ──────────────────────────────────────────────────────────────
 
 /**
- * Replace `src` values with real paths when content is ready.
- * `mediaType` controls whether an <img> or <video> is rendered.
- * Captions are intentionally short (single line, font-inter-14) to avoid
- * overflow — enforce this at the content level.
+ * src: path from /public onward — e.g. "/explorations/brand-identity.jpg"
+ * objectPosition: overrides the default "center" crop anchor per cell.
+ *   Use when the image subject sits near an edge that the hover crop would cut.
+ *   Accepts any valid CSS object-position value: "top", "bottom", "center",
+ *   "30% 20%", etc.
  */
 const COLUMNS: CellData[][] = [
   [
-    { id: "c1r1", caption: "Brand identity exploration", mediaType: "image", size: "small" },
-    { id: "c1r2", caption: "Typography system study", mediaType: "image", size: "large" },
+    {
+      id: "c1r1",
+      caption: "Yoga website design(2026)",
+      mediaType: "video",
+      src: "/explorations/Pawpy-yoga.mp4",
+      size: "small",
+      // objectPosition: "top",                    // ← uncomment if subject is near top
+    },
+    {
+      id: "c1r2",
+      caption: "Brand promotion flyer(2025)",
+      mediaType: "image",
+      src: "/explorations/Pastry palace flyer.png",
+      size: "large",
+    },
   ],
   [
-    { id: "c2r1", caption: "Motion design reel", mediaType: "video", size: "large" },
-    { id: "c2r2", caption: "Colour palette research", mediaType: "image", size: "small" },
+    {
+      id: "c2r1",
+      caption: "Brand social poster(2026)",
+      mediaType: "image",
+      src: "/explorations/POTW Feb.png",
+      size: "large",
+    },
+    {
+      id: "c2r2",
+      caption: "Agency website design(2022)",
+      mediaType: "video",
+      src: "/explorations/techminte-website.mp4",
+      size: "small",
+    },
   ],
   [
-    { id: "c3r1", caption: "Layout grid experiments", mediaType: "image", size: "equal" },
-    { id: "c3r2", caption: "Icon set design", mediaType: "image", size: "equal" },
+    {
+      id: "c3r1",
+      caption: "Social media brand poster(2026)",
+      mediaType: "image",
+      src: "/explorations/POTW 56.png",
+      size: "equal",
+    },
+    {
+      id: "c3r2",
+      caption: "Social media design(2026)",
+      mediaType: "image",
+      src: "/explorations/Fembol concept.png",
+      size: "equal",
+    },
   ],
 ]
 
@@ -79,8 +119,8 @@ const COLUMN_TEMPLATE_ROWS: string[] = [
 // ─── BentoCell ────────────────────────────────────────────────────────────────
 
 function BentoCell({ cell }: { cell: CellData }) {
-  const figureRef = useRef<HTMLElement>(null)
-  const mediaRef  = useRef<HTMLDivElement>(null)
+  const figureRef  = useRef<HTMLElement>(null)
+  const mediaRef   = useRef<HTMLDivElement>(null)
   const captionRef = useRef<HTMLElement>(null)
 
   const h = HEIGHTS[cell.size]
@@ -97,76 +137,76 @@ function BentoCell({ cell }: { cell: CellData }) {
   const captionTop = h.reduced + CAPTION_GAP
 
   useEffect(() => {
-      const mm = gsap.matchMedia()
+    const mm = gsap.matchMedia()
 
-      // ── Hover-capable devices (desktop/laptop) ──────────────────────────────
-      mm.add("(hover: hover)", () => {
-        const figure  = figureRef.current
-        const media   = mediaRef.current
-        const caption = captionRef.current
-        if (!figure || !media || !caption) return
+    // ── Hover-capable devices (desktop/laptop) ──────────────────────────────
+    mm.add("(hover: hover)", () => {
+      const figure  = figureRef.current
+      const media   = mediaRef.current
+      const caption = captionRef.current
+      if (!figure || !media || !caption) return
 
-        // Default state: full height cell, caption invisible
-        gsap.set(media,   { height: h.full })
-        gsap.set(caption, { opacity: 0, y: 4 })
+      // Default state: full height cell, caption invisible
+      gsap.set(media,   { height: h.full })
+      gsap.set(caption, { opacity: 0, y: 4 })
 
-        const onEnter = () => {
-          // 1. Media wrapper retreats upward
-          gsap.to(media, {
-            height: h.reduced,
-            duration: 0.3,
-            ease: "power2.out",
-          })
-          // 2. Caption surfaces slightly after the retreat begins
-          gsap.to(caption, {
-            opacity: 1,
-            y: 0,
-            duration: 0.22,
-            ease: "power2.out",
-            delay: 0.08,
-          })
-        }
+      const onEnter = () => {
+        // 1. Media wrapper retreats upward
+        gsap.to(media, {
+          height: h.reduced,
+          duration: 0.3,
+          ease: "power2.out",
+        })
+        // 2. Caption surfaces slightly after the retreat begins
+        gsap.to(caption, {
+          opacity: 1,
+          y: 0,
+          duration: 0.22,
+          ease: "power2.out",
+          delay: 0.08,
+        })
+      }
 
-        const onLeave = () => {
-          // Dismiss is snappier than reveal so the cell feels responsive
-          gsap.to(media, {
-            height: h.full,
-            duration: 0.2,
-            ease: "power2.out",
-          })
-          gsap.to(caption, {
-            opacity: 0,
-            y: 2,
-            duration: 0.15,
-            ease: "power2.in",
-          })
-        }
+      const onLeave = () => {
+        // Dismiss is snappier than reveal so the cell feels responsive
+        gsap.to(media, {
+          height: h.full,
+          duration: 0.2,
+          ease: "power2.out",
+        })
+        gsap.to(caption, {
+          opacity: 0,
+          y: 2,
+          duration: 0.15,
+          ease: "power2.in",
+        })
+      }
 
-        figure.addEventListener("mouseenter", onEnter)
-        figure.addEventListener("mouseleave", onLeave)
+      figure.addEventListener("mouseenter", onEnter)
+      figure.addEventListener("mouseleave", onLeave)
 
-        return () => {
-          figure.removeEventListener("mouseenter", onEnter)
-          figure.removeEventListener("mouseleave", onLeave)
-        }
-      })
+      return () => {
+        figure.removeEventListener("mouseenter", onEnter)
+        figure.removeEventListener("mouseleave", onLeave)
+      }
+    })
 
-      // ── Touch devices ────────────────────────────────────────────────────────
-      // Cells exist at their reduced height permanently.
-      // Captions are always visible — no animation, no interaction.
-      mm.add("(hover: none)", () => {
-        const media   = mediaRef.current
-        const caption = captionRef.current
-        if (!media || !caption) return
+    // ── Touch devices ────────────────────────────────────────────────────────
+    // Cells exist at their reduced height permanently.
+    // Captions are always visible — no animation, no interaction.
+    mm.add("(hover: none)", () => {
+      const media   = mediaRef.current
+      const caption = captionRef.current
+      if (!media || !caption) return
 
-        gsap.set(media,   { height: h.reduced })
-        gsap.set(caption, { opacity: 1, y: 0 })
-      })
+      gsap.set(media,   { height: h.reduced })
+      gsap.set(caption, { opacity: 1, y: 0 })
+    })
 
-      // mm.revert() kills all matchMedia conditions and cleans up event
-      // listeners registered inside them — equivalent to useGSAP's automatic
-      // cleanup, just called manually here.
-      return () => mm.revert()
+    // mm.revert() kills all matchMedia conditions and cleans up event
+    // listeners registered inside them — equivalent to useGSAP's automatic
+    // cleanup, just called manually here.
+    return () => mm.revert()
   }, [])
 
   return (
@@ -178,33 +218,53 @@ function BentoCell({ cell }: { cell: CellData }) {
       style={{ overflow: "visible" }}
     >
       {/* ── Visual cell ─────────────────────────────────────────────────────────
-          This div IS the visible cell. It holds overflow: hidden for image
-          cropping and border-radius for rounded corners — separate from the
-          figure wrapper so the caption can escape freely below.
+          position: relative is required for Next.js <Image fill> to work —
+          the Image component renders as position: absolute internally and
+          sizes itself to fill the nearest relative ancestor.
+
+          will-change: height tells the browser to promote this element to its
+          own compositing layer ahead of the GSAP height animation, preventing
+          repaints on sibling elements and keeping the animation smooth.
+
+          overflow: hidden clips the image to the cell boundary and rounded
+          corners, separate from the figure wrapper so the caption can escape.
       ──────────────────────────────────────────────────────────────────────── */}
       <div
         ref={mediaRef}
-        className="w-full overflow-hidden bg-neutral-200"
+        className="w-full overflow-hidden bg-neutral-200 p-3"
         style={{
+          position: "relative",                    // ← CHANGED: required for Image fill
           height: h.full,
           borderRadius: BORDER_RADIUS,
+          willChange: "height",                    // ← CHANGED: smooth GSAP animation
         }}
       >
+        {/* ── Image ── */}
         {cell.src && cell.mediaType === "image" && (
-          <img
+          <Image
+            fill                                   // ← CHANGED: replaces w-full h-full
             src={cell.src}
             alt={cell.caption}
-            className="w-full h-full object-cover"
+            className="object-contain"
+            style={{
+              objectPosition: cell.objectPosition ?? "center", // ← CHANGED: per-cell crop anchor
+            }}
           />
         )}
+
+        {/* ── Video ── */}
         {cell.src && cell.mediaType === "video" && (
           <video
             src={cell.src}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             autoPlay
             muted
             loop
             playsInline
+            preload="metadata"                     // ← CHANGED: fetches dimensions + first
+                                                   //   frame without downloading full file.
+                                                   //   Use preload="none" to defer entirely
+                                                   //   if load performance is a concern.
           />
         )}
       </div>
@@ -222,7 +282,7 @@ function BentoCell({ cell }: { cell: CellData }) {
         ref={captionRef as React.RefObject<HTMLElement>}
         className="
           absolute left-0 w-full
-          font-inter-14 text-neutral-600
+          font-inter-14 text-neutral-400
           whitespace-nowrap overflow-hidden text-ellipsis
         "
         style={{ top: captionTop }}
