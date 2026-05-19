@@ -1,4 +1,5 @@
 import ProjectCard from '@/components/Projects/ProjectCard';
+import { PROJECTS_SECTION_ID } from '@/components/Projects/projectsNavigation';
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 // Replace placeholder values with real project data when ready.
@@ -48,7 +49,7 @@ export default function ProjectsGrid() {
   if (!largeProject) return null;
  
   return (
-    <section className="w-full py-16">
+    <section id={PROJECTS_SECTION_ID} className="w-full py-16 scroll-mt-[73px]">
  
       {/*
         Outer wrapper — margin-based responsive horizontal spacing.
