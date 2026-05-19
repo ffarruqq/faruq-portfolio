@@ -8,7 +8,7 @@ import HamburgerButton from './HamburgerButton';
 import MobileMenu from './MobileMenu';
 
 const NAV_LINKS = [
-  { label: 'Work', href: '/#projects' },
+  { label: 'Work', href: '/projects' },
   { label: 'About', href: '/about' },
 ];
 
