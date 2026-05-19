@@ -70,15 +70,17 @@ export default function Footer() {
             <nav aria-label="External profiles" className="md:justify-self-center">
               <ul role="list" className="flex flex-col gap-10 md:flex-row md:items-center md:gap-10">
                 <li>
-                  <FlowLink href="/resume" external>Resume</FlowLink>
+                  <FlowLink href="https://drive.google.com/file/d/1GAm2LLFf5anGnHT9pipfNu_0awb1AlDn/view?usp=drive_link" external>
+                  Resume
+                  </FlowLink>
                 </li>
                 <li>
-                  <FlowLink href="https://linkedin.com/in/yourprofile" external>
+                  <FlowLink href="https://linkedin.com/in/faruq-adeyeye" external>
                     LinkedIn
                   </FlowLink>
                 </li>
                 <li>
-                  <FlowLink href="https://dribbble.com/yourprofile" external>
+                  <FlowLink href="https://dribbble.com/faruq_adeyeye" external>
                     Dribbble
                   </FlowLink>
                 </li>
@@ -87,7 +89,7 @@ export default function Footer() {
  
             {/* ── Section 3: Contact CTA ── */}
             <div className="md:justify-self-end">
-              <FlowLink href="mailto:faruq@yourdomain.com" withIcon>
+              <FlowLink href="mailto:faruqadeyeye.ao@gmail.com" withIcon>
                 Let&apos;s work together
               </FlowLink>
             </div>

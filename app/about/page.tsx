@@ -135,9 +135,10 @@ export default function AboutPage() {
         <AboutSection label="What I love">
           <div className="flex flex-col gap-4">
             <BodyP>
-              A whole bunch of stuff - being knee deep inside my first love -
-              history, playing and watching football (Chelsea for life), watching
-              anime and movies, reading books and manga, listening to music.
+              Outside of design, it&apos;s a whole bunch of stuff. I&apos;m usually 
+              reading or watching historical content. Apart from that, playing football and football games, 
+              watching football (lifelong Chelsea fan), watching anime and movies, 
+              reading books and manga, and listening to music on Spotify and YouTube.
             </BodyP>
             <BodyP>
               I&apos;m currently reading about the patrician houses, and the
