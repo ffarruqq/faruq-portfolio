@@ -11,7 +11,7 @@ const projects = [
     linkText: 'READ CASE STUDY',
     linkHref: '/case-studies/nutrition-international',
     size: 'large'  as const,
-    imageSrc: '/images/NI cover.png',   // ← put your image in /public/images/
+    imageSrc: '/images/NI Cover.png',   // ← put your image in /public/images/
     imageAlt: 'Image for a section of the card reconciliation application',
     visible: true,
   },
@@ -21,7 +21,7 @@ const projects = [
     linkText: 'READ CASE STUDY',
     linkHref: '/case-studies/racing-date',
     size: 'small' as const,
-    imageSrc: '/images/Racing cover.png',   // ← put your image in /public/images/
+    imageSrc: '/images/RacingDate Cover.png',   // ← put your image in /public/images/
     imageAlt: 'Image of a section from the racing date application',
     visible: true,
   },
