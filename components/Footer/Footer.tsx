@@ -70,7 +70,7 @@ export default function Footer() {
             <nav aria-label="External profiles" className="md:justify-self-center">
               <ul role="list" className="flex flex-col gap-10 md:flex-row md:items-center md:gap-10">
                 <li>
-                  <FlowLink href="https://drive.google.com/file/d/1GAm2LLFf5anGnHT9pipfNu_0awb1AlDn/view?usp=drive_link" external>
+                  <FlowLink href="https://drive.google.com/file/d/1LHz0Aw9UTgMCPcqX57d0eqfs5RQNpx8B/view?usp=sharing" external>
                   Resume
                   </FlowLink>
                 </li>
