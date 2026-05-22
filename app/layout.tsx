@@ -5,6 +5,7 @@ import { defaultOpenGraphImage, siteUrl } from './seo';
 import Navbar from '@/components/navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import PageTransition from '@/components/PageTransition';
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <PageTransition />
+        <Analytics />
       </body>
     </html>
   );
