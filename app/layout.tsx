@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Faruq Adeyeye - Product/UI/UX Designer',
     description:
-      'Faruq Adeyeye, a Product/UI/UX designer focused on usable digital experiences.',
+      'Faruq Adeyeye, a Product/UI/UX designer building usable digital experiences.',
     images: [
       {
         url: '/og-image.png',
