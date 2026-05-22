@@ -9,7 +9,7 @@ const projects = [
     id: 1,
     title: 'Redesigning Card Reconciliation for Nutrition International',
     linkText: 'READ CASE STUDY',
-    linkHref: '/projects/nutrition-international',
+    linkHref: '/work/nutrition-international',
     size: 'large'  as const,
     imageSrc: '/images/Nutrition Intl Cover.png',   // ← put your image in /public/images/
     imageAlt: 'Image for a section of the card reconciliation application',
@@ -19,7 +19,7 @@ const projects = [
     id: 2,
     title: 'Interface Design for a Mobile Dating Platform',
     linkText: 'READ CASE STUDY',
-    linkHref: '/projects/racing-date',
+    linkHref: '/work/racing-date',
     size: 'small' as const,
     imageSrc: '/images/Racing-Date Cover.png',   // ← put your image in /public/images/
     imageAlt: 'Image of a section from the racing date application',

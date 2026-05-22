@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: 'Work - Faruq Adeyeye',
     description:
       'Selected product, UI/UX, web design, and exploration projects from Faruq Adeyeye.',
-    url: '/projects',
+    url: '/work',
     siteName: 'Faruq Adeyeye',
     images: [defaultOpenGraphImage],
     type: 'website',

@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${siteUrl}/projects`,
+      url: `${siteUrl}/work`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.9,
@@ -24,13 +24,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/projects/nutrition-international`,
+      url: `${siteUrl}/work/nutrition-international`,
       lastModified,
       changeFrequency: 'yearly',
       priority: 0.7,
     },
     {
-      url: `${siteUrl}/projects/racing-date`,
+      url: `${siteUrl}/work/racing-date`,
       lastModified,
       changeFrequency: 'yearly',
       priority: 0.7,

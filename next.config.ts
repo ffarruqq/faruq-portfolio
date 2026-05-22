@@ -5,12 +5,27 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/case-studies/nutrition-international',
-        destination: '/projects/nutrition-international',
+        destination: '/work/nutrition-international',
         permanent: true,
       },
       {
         source: '/case-studies/racing-date',
-        destination: '/projects/racing-date',
+        destination: '/work/racing-date',
+        permanent: true,
+      },
+      {
+        source: '/projects',
+        destination: '/work',
+        permanent: true,
+      },
+      {
+        source: '/projects/nutrition-international',
+        destination: '/work/nutrition-international',
+        permanent: true,
+      },
+      {
+        source: '/projects/racing-date',
+        destination: '/work/racing-date',
         permanent: true,
       },
     ];

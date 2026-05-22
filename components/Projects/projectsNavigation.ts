@@ -1,4 +1,4 @@
-export const PROJECTS_PATH = '/projects';
+export const PROJECTS_PATH = '/work';
 export const PROJECTS_SECTION_ID = 'projects';
 export const PAGE_TRANSITION_COMPLETE_EVENT = 'page-transition-complete';
 
