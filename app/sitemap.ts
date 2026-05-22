@@ -24,17 +24,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/case-studies/nutrition-international`,
+      url: `${siteUrl}/projects/nutrition-international`,
       lastModified,
       changeFrequency: 'yearly',
       priority: 0.7,
     },
     {
-      url: `${siteUrl}/case-studies/racing-date`,
+      url: `${siteUrl}/projects/racing-date`,
       lastModified,
       changeFrequency: 'yearly',
       priority: 0.7,
     },
   ];
 }
-

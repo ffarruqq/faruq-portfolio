@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Racing Date Case Study - Faruq Adeyeye',
     description:
       'Interface design for a mobile dating app built around auto-racing interests, onboarding, matching, events, groups, and premium features.',
-    url: '/case-studies/racing-date',
+    url: '/projects/racing-date',
     siteName: 'Faruq Adeyeye',
     images: [defaultOpenGraphImage],
     type: 'article',

@@ -3,7 +3,7 @@
  *
  * ─── HOW TO REUSE THIS AS A TEMPLATE ────────────────────────────────────────
  * 1. Duplicate this file into a new folder:
- *      app/case-studies/your-project-name/page.tsx
+ *      app/projects/your-project-name/page.tsx
  *
  * 2. Update SECTIONS — one entry per section. The id must match the id
  *    prop on its <CaseStudySection>. The label appears in the sidebar.
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: 'Nutrition International Case Study - Faruq Adeyeye',
     description:
       'Redesigned a spreadsheet-heavy reconciliation workflow into a centralized card reconciliation platform.',
-    url: '/case-studies/nutrition-international',
+    url: '/projects/nutrition-international',
     siteName: 'Faruq Adeyeye',
     images: [defaultOpenGraphImage],
     type: 'article',
