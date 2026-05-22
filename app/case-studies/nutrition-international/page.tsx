@@ -25,12 +25,29 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import type { Metadata } from 'next'
 import CaseStudyLayout, { SectionLink } from '@/components/CaseStudy/CaseStudyLayout'
 import CaseStudySection from '@/components/CaseStudy/CaseStudySection'
 import SectionText from '@/components/CaseStudy/SectionText'
 import ImageGrid from '@/components/CaseStudy/ImageGrid'
 import VideoEmbed from '@/components/CaseStudy/VideoEmbed'
 import UserTypeCards, { UserTypeCardData } from '@/components/CaseStudy/UserTypeCards'
+import { defaultOpenGraphImage } from '@/app/seo'
+
+export const metadata: Metadata = {
+  title: 'Nutrition International Case Study - Faruq Adeyeye',
+  description:
+    'A UI/UX case study on redesigning Nutrition International card reconciliation into a single role-based platform for faster reviews and fewer errors.',
+  openGraph: {
+    title: 'Nutrition International Case Study - Faruq Adeyeye',
+    description:
+      'Redesigned a spreadsheet-heavy reconciliation workflow into a centralized card reconciliation platform.',
+    url: '/case-studies/nutrition-international',
+    siteName: 'Faruq Adeyeye',
+    images: [defaultOpenGraphImage],
+    type: 'article',
+  },
+}
 
 // ─── SECTION DEFINITIONS ─────────────────────────────────────────────────────
 // Drive the sidebar. Order here is the order they appear in the nav.

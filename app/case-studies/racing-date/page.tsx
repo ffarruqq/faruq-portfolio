@@ -1,8 +1,25 @@
+import type { Metadata } from 'next'
 import CaseStudyLayout, { SectionLink } from '@/components/CaseStudy/CaseStudyLayout'
 import CaseStudySection from '@/components/CaseStudy/CaseStudySection'
 import SectionText from '@/components/CaseStudy/SectionText'
 import ImageGrid from '@/components/CaseStudy/ImageGrid'
 import VideoEmbed from '@/components/CaseStudy/VideoEmbed'
+import { defaultOpenGraphImage } from '@/app/seo'
+
+export const metadata: Metadata = {
+  title: 'Racing Date Case Study - Faruq Adeyeye',
+  description:
+    'A UI design case study for Racing Date, a niche mobile dating platform for auto-racing enthusiasts.',
+  openGraph: {
+    title: 'Racing Date Case Study - Faruq Adeyeye',
+    description:
+      'Interface design for a mobile dating app built around auto-racing interests, onboarding, matching, events, groups, and premium features.',
+    url: '/case-studies/racing-date',
+    siteName: 'Faruq Adeyeye',
+    images: [defaultOpenGraphImage],
+    type: 'article',
+  },
+}
 
 // ─── SECTION DEFINITIONS ─────────────────────────────────────────────────────
 // Drive the sidebar. Order here is the order they appear in the nav.

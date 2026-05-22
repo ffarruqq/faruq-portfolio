@@ -12,6 +12,7 @@ type MediaType = "image" | "video"
 interface CellData {
   id: string
   caption: string
+  alt?: string
   mediaType: MediaType
   src?: string
   size: CellSize
@@ -58,6 +59,7 @@ const COLUMNS: CellData[][] = [
     {
       id: "c1r1",
       caption: "Yoga website design(2026)",
+      alt: "Yoga website design exploration created in 2026 for a puppy yoga brand.",
       mediaType: "video",
       src: "/explorations/Pawpy-yoga.mp4",
       size: "small",
@@ -66,6 +68,7 @@ const COLUMNS: CellData[][] = [
     {
       id: "c1r2",
       caption: "Brand promotion flyer(2025)",
+      alt: "Brand promotion flyer design for a pastry brand created in 2025 as part of the brands design assets.",
       mediaType: "image",
       src: "/explorations/Pastry palace flyer.png",
       size: "large",
@@ -75,6 +78,7 @@ const COLUMNS: CellData[][] = [
     {
       id: "c2r1",
       caption: "Brand social poster(2026)",
+      alt: "Brand social media poster design for a pastry brand created in 2026 as part of the brand catalogue for weekly product offerings.",
       mediaType: "image",
       src: "/explorations/POTW Feb.png",
       size: "large",
@@ -82,6 +86,7 @@ const COLUMNS: CellData[][] = [
     {
       id: "c2r2",
       caption: "Agency website design(2022)",
+      alt: "Agency website design for a tech startup created in 2022.",
       mediaType: "video",
       src: "/explorations/techminte-website.mp4",
       size: "small",
@@ -91,6 +96,7 @@ const COLUMNS: CellData[][] = [
     {
       id: "c3r1",
       caption: "Social media brand poster(2026)",
+      alt: "Social media brand poster design for a pastry brand created in 2026 as part of the brand catalogue for weekly product offerings.",
       mediaType: "image",
       src: "/explorations/POTW 56.png",
       size: "equal",
@@ -98,6 +104,7 @@ const COLUMNS: CellData[][] = [
     {
       id: "c3r2",
       caption: "Social media design(2026)",
+      alt: "Social media design exploration for a logistics brand created in 2026 as part of a design task.",
       mediaType: "image",
       src: "/explorations/Fembol concept.png",
       size: "equal",
@@ -244,7 +251,7 @@ function BentoCell({ cell }: { cell: CellData }) {
           <Image
             fill                                   // ← CHANGED: replaces w-full h-full
             src={cell.src}
-            alt={cell.caption}
+            alt={cell.alt ?? cell.caption}
             className="object-contain"
             style={{
               objectPosition: cell.objectPosition ?? "center", // ← CHANGED: per-cell crop anchor

@@ -53,11 +53,10 @@ export default function NavLink({ href, label }: NavLinkProps) {
 
       {/* Layer 2 — hidden below, enters from below on hover */}
       <span
-        className="absolute top-0 left-0 block translate-y-full transition-transform duration-300 ease-in-out group-hover:translate-y-0 text-[#6D5764]"
         aria-hidden="true"
-      >
-        {label}
-      </span>
+        data-label={label}
+        className="absolute top-0 left-0 block translate-y-full transition-transform duration-300 ease-in-out group-hover:translate-y-0 text-[#6D5764] before:block before:content-[attr(data-label)]"
+      />
     </Link>
   );
 }

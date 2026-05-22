@@ -1,25 +1,22 @@
 import './globals.css'
 import './typography.css'
 import type { Metadata } from 'next';
+import { defaultOpenGraphImage, siteUrl } from './seo';
 import Navbar from '@/components/navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import PageTransition from '@/components/PageTransition';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Faruq Adeyeye - Product/UI/UX Designer',
   description:
-    'Faruq Adeyeye is a Product/UI/UX designer building usable digital experiences through product design, web design, research, and graphic design.',
+    'Faruq Adeyeye is a Product/UI/UX designer focused on building usable digital experiences for people through research, product design, and web design.',
   openGraph: {
     title: 'Faruq Adeyeye - Product/UI/UX Designer',
     description:
       'Faruq Adeyeye, a Product/UI/UX designer building usable digital experiences.',
     images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Faruq Adeyeye portfolio preview',
-      },
+      defaultOpenGraphImage,
     ],
   },
 };

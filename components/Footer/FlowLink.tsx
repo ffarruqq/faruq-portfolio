@@ -34,7 +34,7 @@ export default function FlowLink({
   // Open http/https links in a new tab; mailto: stays in same context
   const isNewTab = external || href.startsWith('http')
   const externalProps = isNewTab
-    ? { target: '_blank', rel: 'noopener noreferrer' }
+    ? { target: '_blank' as const, rel: 'noopener noreferrer' }
     : {}
 
   return (
